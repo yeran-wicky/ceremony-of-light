@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pair display | Ceremony of Light</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/access-form.js"></script>
+</head>
+<body class="access-body">
+  <main class="access-card">
+    <span class="brand-mark" aria-hidden="true"><i class="flame-icon"></i></span>
+    <h1>Pair this screen</h1>
+    <p>On the tablet, open <strong>Pair display</strong> and generate a code. Enter it here before sending this page to the LED screen.</p>
+    <form id="access-form" data-action="pair">
+      <label for="access-input">Pairing code</label>
+      <input id="access-input" type="text" placeholder="ABCD-EFGH" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters" required>
+      <p id="access-error" class="pairing-error" role="status"></p>
+      <button class="light-button" type="submit">Connect display</button>
+    </form>
+    <a class="pairing-link" href="/control">Open tablet controls</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organizer sign-in | Ceremony of Light</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/access-form.js"></script>
+</head>
+<body class="access-body">
+  <main class="access-card">
+    <span class="brand-mark" aria-hidden="true"><i class="flame-icon"></i></span>
+    <h1>Organizer sign-in</h1>
+    <p>Enter the organizer password shown in the terminal on the computer running the ceremony.</p>
+    <form id="access-form" data-action="login">
+      <label for="access-input">Organizer password</label>
+      <input id="access-input" type="password" maxlength="128" autocomplete="current-password" required>
+      <p id="access-error" class="pairing-error" role="status"></p>
+      <button class="light-button" type="submit">Open tablet controls</button>
+    </form>
+    <a class="pairing-link" href="/pair">Pair the LED screen</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796486400000,
+      "tag": "0000_ceremony",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796500000000,
+      "tag": "0001_ceremony_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796510000000,
+      "tag": "0002_display_pairing",
+      "breakpoints": true
+    }
+  ]
+}

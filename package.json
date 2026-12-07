@@ -1,0 +1,13 @@
+{
+  "name": "ceremony-of-light",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/local.mjs --preview",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/local.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
