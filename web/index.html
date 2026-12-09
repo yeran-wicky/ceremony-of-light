@@ -5,41 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#140c10">
   <meta name="robots" content="noindex, nofollow">
-  <title>Tablet controls | Ceremony of Light</title>
+  <title>Ceremony controls | Ceremony of Light</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/app-icon.png">
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
   <script type="module" src="/pair-controls.js"></script>
 </head>
-<body>
+<body class="control-body">
   <header class="topbar">
     <a class="brand" href="/control">
-      <span class="brand-mark" aria-hidden="true"><i class="flame-icon"></i></span>
+      <img class="brand-mark" src="/images/app-icon.png" alt="" width="35" height="35">
       <span>Ceremony of Light</span>
     </a>
-    <div class="topbar-action">
-      <span class="connection" id="connection"><i aria-hidden="true"></i><span>Connecting…</span></span>
+    <span class="connection" id="connection"><i aria-hidden="true"></i><span>Connecting…</span></span>
+    <nav class="topbar-action" aria-label="Ceremony actions">
       <button class="subtle-button" id="open-pairing" type="button">Pair display</button>
-      <a class="subtle-button" href="/display"><i class="display-icon" aria-hidden="true"></i>LED display</a>
+      <a class="subtle-button" href="/display">LED display</a>
       <button class="subtle-button" id="open-setup" type="button" disabled>Ceremony setup</button>
-    </div>
+    </nav>
   </header>
 
   <main class="control-view" id="guest-view">
     <div class="control-intro">
       <div>
         <h1>Light a lamp</h1>
-        <p>Choose a lamp, then light it on the display.</p>
+        <p>Tap a lamp to light it. Tap it again to extinguish it.</p>
       </div>
       <div class="control-progress">
         <span id="control-count">—</span>
         <span>Lamps lit</span>
       </div>
     </div>
-    <div id="control-lamps" class="control-lamps" aria-label="Choose a lamp" role="group"></div>
+    <div id="control-lamps" class="control-lamps" aria-label="Lamps" role="group"></div>
     <div class="control-feedback" id="control-feedback" role="status"></div>
     <div class="control-dock">
-      <button class="reset-button" id="open-reset" type="button" disabled>Extinguish all lamps</button>
-      <button class="light-button" id="light-selected" type="button" disabled><i class="flame-icon" aria-hidden="true"></i><span>Choose a lamp</span></button>
+      <button class="subtle-button" id="open-reset" type="button" disabled>Extinguish all lamps</button>
+      <button class="light-button" id="light-all" type="button" disabled>Light all lamps</button>
     </div>
   </main>
 

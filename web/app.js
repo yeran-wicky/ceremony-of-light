@@ -9,13 +9,13 @@ const settingsFeedback = get("setup-feedback");
 const feedback = get("control-feedback");
 const input = get("lamp-count");
 const confirmDialog = get("confirm-dialog");
-const light = get("light-selected");
+const lightAll = get("light-all");
 const apply = get("apply-setup");
 const reset = get("open-reset");
 const preview = lampField(get("preview-lamps"));
 const tiles = [];
 const layoutCards = [];
-let selected = 0;
+const lampChanges = new Map();
 let state;
 let draft;
 let pending = false;
@@ -55,6 +55,7 @@ function configureTiles(count) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "control-lamp";
+    button.setAttribute("aria-label", "Lamp " + lamp);
     button.disabled = true;
     button.append(lampArt());
     const label = document.createElement("span");
@@ -63,14 +64,16 @@ function configureTiles(count) {
     const status = document.createElement("span");
     status.className = "lamp-state";
     button.append(label, status);
-    button.addEventListener("click", () => {
-      selected = selected === lamp ? 0 : lamp;
-      feedback.textContent = "";
-      renderControls();
-    });
+    button.addEventListener("click", () => void tapLamp(lamp));
     get("control-lamps").append(button);
     tiles.push({ button, status });
   }
+}
+
+function displayedLit(lamp) {
+  const change = lampChanges.get(lamp);
+  if (change?.generation === state.generation) return change.lit;
+  return isLit(lamp, state);
 }
 
 function renderControls(animate = false) {
@@ -80,20 +83,18 @@ function renderControls(animate = false) {
   let count = 0;
   tiles.forEach(({ button, status }, index) => {
     const lamp = index + 1;
-    const lit = isLit(lamp, state);
-    const chosen = lamp === selected;
+    const lit = displayedLit(lamp);
     if (lit) count++;
     showLamp(button, lit, animate);
-    button.setAttribute("aria-pressed", String(chosen));
-    button.disabled = lit || !active;
-    status.textContent = lit ? "Lit" : chosen ? "Selected" : "Unlit";
+    button.setAttribute("aria-pressed", String(lit));
+    button.disabled = !active;
+    status.textContent = lit ? "Lit" : "Unlit";
   });
   get("control-count").textContent = count + " / " + state.count;
-  light.disabled = !selected || !active;
-  light.querySelector("span").textContent = pending ? "Please wait…" : count === state.count ? "All lamps lit"
-    : selected ? "Light lamp " + selected : "Choose a lamp";
-  reset.disabled = !count || !active;
-  get("open-setup").disabled = !active;
+  const bulkAvailable = active && lampChanges.size === 0;
+  lightAll.disabled = !bulkAvailable || count === state.count;
+  reset.disabled = !bulkAvailable || count === 0;
+  get("open-setup").disabled = !bulkAvailable;
 }
 
 function updateThumbnails(count) {
@@ -133,12 +134,8 @@ function renderSetup() {
 }
 
 function receiveState(next, previous) {
-  if (previous && next.generation !== previous.generation) {
-    selected = 0;
-    feedback.textContent = "";
-  }
+  if (previous && next.generation !== previous.generation) feedback.textContent = "";
   state = next;
-  if (selected && (selected > state.count || isLit(selected, state))) selected = 0;
   renderControls(!!previous && previous.generation === next.generation);
   renderSetup();
 }
@@ -156,32 +153,65 @@ const sync = connectCeremony(receiveState, (next) => {
   renderSetup();
 }, 1100);
 
-async function mutate(path, data, message, status, focusNext = false) {
-  if (pending || connection !== "online") return;
-  pending = true;
-  status.textContent = "";
-  renderControls();
-  renderSetup();
-  let completed = false;
+async function sendUpdate(path, data, status) {
   try {
     const { response, body } = await ceremonyRequest(path, data);
     if (!response.ok) {
       if (body.state) sync.receive(body.state);
       if (response.status >= 500) sync.setConnection("offline");
+      else if ([401, 403].includes(response.status)) sync.setConnection("unauthorized");
       status.textContent = body.error ?? "Please try again.";
-      return;
+      return false;
     }
     sync.receive(body);
-    status.textContent = message;
-    completed = true;
+    return true;
   } catch {
     sync.setConnection("offline");
     status.textContent = "Connection interrupted. Check the current ceremony after reconnecting.";
+    return false;
+  }
+}
+
+async function tapLamp(lamp) {
+  if (!state || pending || connection !== "online") return;
+  const lit = !displayedLit(lamp);
+  const previous = lampChanges.get(lamp);
+  feedback.textContent = "";
+  if (previous?.generation === state.generation) {
+    previous.lit = lit;
+    renderControls(true);
+    return;
+  }
+  const change = { lit, generation: state.generation };
+  lampChanges.set(lamp, change);
+  renderControls(true);
+  try {
+    let sent;
+    do {
+      sent = change.lit;
+      const changed = await sendUpdate("/api/lamp", { lamp, lit: sent, generation: change.generation }, feedback);
+      if (!changed || state.generation !== change.generation || connection !== "online") return;
+    } while (sent !== change.lit);
+    feedback.textContent = "Lamp " + lamp + (change.lit ? " lit." : " extinguished.");
+  } finally {
+    if (lampChanges.get(lamp) === change) lampChanges.delete(lamp);
+    renderControls();
+    void sync.refresh();
+  }
+}
+
+async function mutate(path, data, message, status) {
+  if (pending || lampChanges.size || connection !== "online") return;
+  pending = true;
+  status.textContent = "";
+  renderControls();
+  renderSetup();
+  try {
+    if (await sendUpdate(path, data, status)) status.textContent = message;
   } finally {
     pending = false;
     renderControls();
     renderSetup();
-    if (completed && focusNext) tiles.find(({ button }) => !button.disabled)?.button.focus({ preventScroll: true });
     void sync.refresh();
   }
 }
@@ -200,10 +230,9 @@ confirmDialog.addEventListener("close", () => {
   confirmation = null;
 });
 
-light.addEventListener("click", () => {
-  if (!selected || isLit(selected, state)) return;
-  void mutate("/api/light", { lamp: selected, generation: state.generation },
-    "Lamp " + selected + " lit on the display.", feedback, true);
+lightAll.addEventListener("click", () => {
+  const { revision, generation } = state;
+  void mutate("/api/light-all", { revision, generation }, "All lamps are lit.", feedback);
 });
 
 reset.addEventListener("click", () => {

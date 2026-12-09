@@ -8,9 +8,9 @@ const pairing = form.dataset.action === "pair";
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const value = input.value;
+  const value = input.value.trim();
   const path = pairing ? "/api/display/pair" : "/api/organizer/login";
-  const data = pairing ? { code: value } : { password: value };
+  const data = { code: value };
   error.textContent = "";
   button.disabled = true;
 

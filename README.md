@@ -1,37 +1,72 @@
+<p align="center">
+  <img src="web/images/app-icon.png" alt="Ceremony of Light logo" width="88">
+</p>
+
 # Ceremony of Light
 
-Ceremony of Light is a two-device virtual oil-lamp ceremony. Guests light individual lamps from a tablet while a paired LED screen shows the lamps and animated flames. Set the lamp count from 1–48 and preview any of 20 arrangements from the tablet.
+Ceremony of Light brings the oil-lamp lighting ceremony to a shared screen. An organizer or guest taps a lamp on an Android phone or tablet, and its flame appears on the paired projector or LED display. The Windows host runs the ceremony over your local network.
 
-## Use the private hosted site
+[Download the first public preview](https://github.com/yeran-wicky/ceremony-of-light/releases/tag/v1.0.0-preview.1)
 
-1. Sign in with the site owner's ChatGPT account on both devices.
-2. On the [tablet controls](https://ceremony-of-light.headyfalcon128.chatgpt.site/control), select **Pair display**, then **Generate code**.
-3. On the computer connected to the LED screen, open the [pairing page](https://ceremony-of-light.headyfalcon128.chatgpt.site/pair), enter the eight-character code, and select **Connect display**.
-4. Press **F** on the display to enter fullscreen. Use the browser's fullscreen control if the browser handles fullscreen itself.
-5. To change the lamp count or layout, use **Ceremony setup** on the tablet and select **Apply to display**.
+## What you can do
 
-A code expires after five minutes and can be used once. The display can read the ceremony state for up to 12 hours. Pairing a replacement screen drops the previous display. **Pair display** → **Disconnect display** revokes the link immediately. Press **P** on the LED view to go back to pairing.
+- Set up 1–48 lamps and choose from 20 arrangements.
+- Connect the Android organizer by scanning the QR code on the Windows host and entering the six-digit organizer code.
+- Light or extinguish individual lamps with one tap, or use the controls for all lamps.
+- Pair a browser to show the ceremony fullscreen on a projector or LED display.
 
-## Run the downloaded project
+## Downloads
 
-Use Node.js 24 or later. The project has zero npm dependencies.
+On the release page, expand **Assets** and choose these files.
 
-1. Extract the ZIP and open a terminal in the `CeremonyOfLight` folder.
-2. Run `npm start` for a same-computer test, or `npm start -- --lan` to use a separate tablet on the same private local network.
-3. If using a tablet, open the **Tablet** URL printed in the terminal. For a same-computer test, open the **Local** URL. Enter the organizer password printed by the server.
-4. Generate a code under **Pair display**. Open `/pair` on the LED computer using the server URL, enter the code, and connect the display.
-5. Return to the tablet controls to configure and run the ceremony.
+| Device | File | Requirements |
+| --- | --- | --- |
+| Windows host | `Ceremony-of-Light-v1.0.0-preview.1-Windows-x64-Portable.zip` | 64-bit Windows PC. Extract the entire ZIP to a folder. |
+| Android organizer | `Ceremony-of-Light-v1.0.0-preview.1-Android.apk` | Android 8.0 or later. Allow camera access to scan the desktop QR code. |
+| Display | Open the pairing page in a browser | Use the Windows PC connected to the display, or a browser on another device on the same local network. |
 
-The organizer password is regenerated at startup. Ceremony settings and lit lamps are stored locally under `.ceremony-data/`. For a different port, run `npm start -- --lan --port 8080`. The local server uses HTTP by default. Use LAN mode on a trusted private network. To use HTTPS, set `CEREMONY_TLS_CERT` and `CEREMONY_TLS_KEY` to certificate and key files trusted by both devices, and open the certificate's matching hostname.
+This preview ships as an unsigned Windows executable and a development-signed Android APK. Verify the downloads against `SHA256SUMS.txt` on the release page. Third-party notices are available with the release assets.
 
-## Project contents
+## Run a ceremony
 
-| Path | Purpose |
+1. **Start on Windows.** Extract the ZIP, open the extracted folder, and run **Ceremony of Light.exe**. Keep the app running. The launcher shows the connection QR code and the six-digit organizer code.
+2. **Connect Android.** Put the Android device and the host on the same trusted Wi-Fi or hotspot. Install the APK from this repository’s release page. If Android prompts for installation permission, grant it to the specific app you opened the APK from. Open Ceremony of Light, tap **Scan desktop QR**, and enter the organizer code shown on Windows. If Windows lists several connections, select the one your Android device can reach under **Phone network**.
+3. **Pair the display.** In the organizer controls, open **Pair display** → **Generate code**. If the projector or LED display is connected to the Windows host, select **Open display on this computer** on the launcher. For a separate display device on the same network, open the address shown under the Windows QR code in its browser and change `/organizer` at the end to `/pair`. Enter the eight-character display code and select **Connect display**. Press **F** or use the browser’s fullscreen control.
+4. **Run the event.** Open **Ceremony setup** to choose the number and arrangement of lamps, then select **Apply to display**. Tap a lamp to light it. Tap it again to extinguish it. The display updates as guests take their turns.
+
+The organizer code signs in the person running the event. The display code pairs one screen and expires after five minutes.
+
+## Troubleshooting
+
+| What you see | What to check |
 | --- | --- |
-| `web/` | LED display, tablet controls, pairing screens, arrangements, and brass lamp artwork |
-| `server/` | Ceremony state and device authorization |
-| `drizzle/` | SQLite and Cloudflare D1 schema migrations |
-| `scripts/` | Local server and Worker build |
-| `.openai/hosting.json` | Private hosted site's deployment manifest |
+| The phone cannot reach the desktop | Confirm that the Windows app is running and both devices can reach each other on the same network. Select the correct **Phone network** on Windows, then tap **Retry** or scan its current QR code. |
+| The phone and PC are on guest Wi-Fi but still cannot connect | Guest networks can block connections between devices. Try your own trusted hotspot. |
+| The display code expired | Generate a fresh code from the organizer’s **Pair display** dialog. |
+| The Android installer reports a conflicting package | If you installed an older test APK with a different signature, uninstall that version before installing this preview. You’ll need to pair again. |
+| You’re running the ceremony from the PC alone | Use **Open organizer on this computer** and **Open display on this computer** from the Windows launcher, then pair the organizer and display as usual. |
 
-Run `npm run build` to generate the Worker in `dist/`. The downloadable project starts with a clean local ceremony. Private session keys and the hosted database stay with their respective installations.
+The local preview uses HTTP. Use it on a trusted private network and keep the organizer code with the person running the ceremony.
+
+## Run the shared web app from source
+
+The repository contains the shared web interface, local Node.js host, and database migrations. The Windows launcher and Android wrapper are supplied as prebuilt release assets. Their full packaging projects aren’t included here.
+
+Use Node.js 24 or newer. From the repository root, run:
+
+```sh
+npm start
+```
+
+Open the **Local** URL printed in the terminal and enter the six-digit organizer code. For a separate browser device on your trusted LAN, use `npm start -- --lan --auto-port` and open the corresponding **Tablet** URL. Run `npm run build` to generate the web bundle in `dist/`.
+
+| Directory | Contents |
+| --- | --- |
+| `web/` | Organizer controls, display layouts, and artwork |
+| `server/` | Ceremony state and device pairing |
+| `drizzle/` | Database migrations |
+| `scripts/` | Local host and web build |
+
+## Credits
+
+Developed by [Yeran Wickramaarachchi](https://github.com/yeran-wicky).

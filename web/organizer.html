@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Organizer sign-in | Ceremony of Light</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/app-icon.png">
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/access-form.js"></script>
 </head>
 <body class="access-body">
   <main class="access-card">
-    <span class="brand-mark" aria-hidden="true"><i class="flame-icon"></i></span>
+    <img class="brand-mark" src="/images/app-icon.png" alt="" width="35" height="35">
     <h1>Organizer sign-in</h1>
-    <p>Enter the organizer password shown in the terminal on the computer running the ceremony.</p>
+    <p>Enter the six-digit code shown on the ceremony computer.</p>
     <form id="access-form" data-action="login">
-      <label for="access-input">Organizer password</label>
-      <input id="access-input" type="password" maxlength="128" autocomplete="current-password" required>
+      <label for="access-input">Organizer code</label>
+      <input id="access-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" title="Enter all six digits shown on the ceremony computer" required>
       <p id="access-error" class="pairing-error" role="status"></p>
       <button class="light-button" type="submit">Open tablet controls</button>
     </form>

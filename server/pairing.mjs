@@ -127,14 +127,24 @@ async function handleAccess(request, env, origin, pathname) {
   if (!checkPost(request, origin)) return json({ error: "Open this site to continue." }, 403);
 
   if (pathname === "/api/organizer/login") {
-    if (!env.LOCAL_AUTH) return json({ error: "Use ChatGPT sign-in to open this site." }, 404);
+    const auth = env.LOCAL_AUTH;
+    if (!auth) return json({ error: "Use ChatGPT sign-in to open this site." }, 404);
     const body = await request.json().catch(() => null);
-    const password = body?.password;
-    if (typeof password !== "string" || password.length > 128 ||
-        !sameValue(await hash(password), env.LOCAL_AUTH.passwordHash)) {
-      return json({ error: "The organizer password does not match." }, 401);
+    const code = body?.code;
+    if (typeof code !== "string" || code.length !== 6 || /[^0-9]/.test(code)) {
+      return json({ error: "Enter the six-digit organizer code." }, 400);
     }
-    return withCookie(request, { organizer: true }, organizerCookie, env.LOCAL_AUTH.session, "/", displayLifetime);
+    const retryAfter = auth.beginAttempt(env.LOCAL_CLIENT);
+    if (retryAfter) {
+      const response = json({ error: "Too many attempts. Try again in " + retryAfter + " seconds." }, 429);
+      response.headers.set("Retry-After", String(retryAfter));
+      return response;
+    }
+    if (!sameValue(await hash(code), auth.codeHash)) {
+      return json({ error: "That code did not match. Check the code on the ceremony computer." }, 401);
+    }
+    auth.clearAttempts(env.LOCAL_CLIENT);
+    return withCookie(request, { organizer: true }, organizerCookie, auth.session, "/", displayLifetime);
   }
 
   if (pathname === "/api/display/pair") {
