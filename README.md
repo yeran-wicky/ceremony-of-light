@@ -6,7 +6,7 @@
 
 Ceremony of Light brings the oil-lamp lighting ceremony to a shared screen. An organizer or guest taps a lamp on an Android phone or tablet, and its flame appears on the paired projector or LED display. The Windows host runs the ceremony over your local network.
 
-[Download the first public preview](https://github.com/yeran-wicky/ceremony-of-light/releases/tag/v1.0.0-preview.1)
+[Download Ceremony of Light v1.0.0](https://github.com/yeran-wicky/ceremony-of-light/releases/tag/v1.0.0)
 
 ## What you can do
 
@@ -21,11 +21,11 @@ On the release page, expand **Assets** and choose these files.
 
 | Device | File | Requirements |
 | --- | --- | --- |
-| Windows host | `Ceremony-of-Light-v1.0.0-preview.1-Windows-x64-Portable.zip` | 64-bit Windows PC. Extract the entire ZIP to a folder. |
-| Android organizer | `Ceremony-of-Light-v1.0.0-preview.1-Android.apk` | Android 8.0 or later. Allow camera access to scan the desktop QR code. |
+| Windows host | `Ceremony-of-Light-v1.0.0-Windows-x64-Portable.zip` | Windows 10 or 11 on an x64 PC. Extract the entire ZIP to a folder. |
+| Android organizer | `Ceremony-of-Light-v1.0.0-Android.apk` | Android 8.0 or later. Allow camera access to scan the desktop QR code. |
 | Display | Open the pairing page in a browser | Use the Windows PC connected to the display, or a browser on another device on the same local network. |
 
-This preview ships as an unsigned Windows executable and a development-signed Android APK. Verify the downloads against `SHA256SUMS.txt` on the release page. Third-party notices are available with the release assets.
+Verify the downloads against `SHA256SUMS.txt` on the release page. Third-party notices are included with the downloads.
 
 ## Run a ceremony
 
@@ -43,10 +43,10 @@ The organizer code signs in the person running the event. The display code pairs
 | The phone cannot reach the desktop | Confirm that the Windows app is running and both devices can reach each other on the same network. Select the correct **Phone network** on Windows, then tap **Retry** or scan its current QR code. |
 | The phone and PC are on guest Wi-Fi but still cannot connect | Guest networks can block connections between devices. Try your own trusted hotspot. |
 | The display code expired | Generate a fresh code from the organizer’s **Pair display** dialog. |
-| The Android installer reports a conflicting package | If you installed an older test APK with a different signature, uninstall that version before installing this preview. You’ll need to pair again. |
+| The Android installer reports a conflicting package | If you installed a development build of Ceremony of Light, uninstall it before installing v1.0.0. Uninstalling clears the saved connection, so scan the Windows QR code again. |
 | You’re running the ceremony from the PC alone | Use **Open organizer on this computer** and **Open display on this computer** from the Windows launcher, then pair the organizer and display as usual. |
 
-The local preview uses HTTP. Use it on a trusted private network and keep the organizer code with the person running the ceremony.
+Ceremony of Light uses HTTP on your local network. Use a trusted private Wi-Fi network or your own hotspot and share the organizer code only with the person running the event.
 
 ## Run the shared web app from source
 
