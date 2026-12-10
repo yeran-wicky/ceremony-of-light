@@ -7,6 +7,7 @@
 Ceremony of Light brings the oil-lamp lighting ceremony to a shared screen. An organizer or guest taps a lamp on an Android phone or tablet, and its flame appears on the paired projector or LED display. The Windows host runs the ceremony over your local network.
 
 [Download Ceremony of Light v1.0.0](https://github.com/yeran-wicky/ceremony-of-light/releases/tag/v1.0.0)
+[Download User Guide PDF]()
 
 ## What you can do
 
