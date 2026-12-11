@@ -8,7 +8,7 @@ Ceremony of Light brings the oil-lamp lighting ceremony to a shared screen. An o
 
 [Download Ceremony of Light v1.0.0](https://github.com/yeran-wicky/ceremony-of-light/releases/tag/v1.0.0)
 <br>
-[Download User Guide PDF]()
+[Download User Guide PDF](https://drive.google.com/uc?export=download&id=1wBDZQTB3V3kF8aPRB7AZ_zxAwo1WR-rS)
 
 ## What you can do
 
