@@ -68,6 +68,21 @@ Open the **Local** URL printed in the terminal and enter the six-digit organizer
 | `server/` | Ceremony state and device pairing |
 | `drizzle/` | Database migrations |
 | `scripts/` | Local host and web build |
+| `linux/` | Native GTK 3 Linux launcher and `.deb` / portable packager |
+
+## Run on Linux
+
+On Linux, you can run the native GTK 3 desktop launcher (with QR code, phone network selector, and organizer code) using Python 3 (`python3-gi`, `gir1.2-gtk-3.0`) and Node.js 22+:
+
+```sh
+npm run linux
+```
+
+To build a portable `.tar.gz` and Debian/Ubuntu `.deb` package in `dist-linux/`:
+
+```sh
+npm run build:linux
+```
 
 ## Credits
 

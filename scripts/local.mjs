@@ -11,6 +11,7 @@ const args = process.argv.slice(2);
 const preview = args.includes("--preview");
 const lan = args.includes("--lan");
 const autoPort = args.includes("--auto-port");
+const prebuilt = args.includes("--prebuilt");
 const certFile = process.env.CEREMONY_TLS_CERT;
 const keyFile = process.env.CEREMONY_TLS_KEY;
 if (!!certFile !== !!keyFile) throw new Error("Set both CEREMONY_TLS_CERT and CEREMONY_TLS_KEY for HTTPS.");
@@ -23,7 +24,7 @@ if (!autoPort && (!Number.isInteger(port) || port < 0 || port > 65535)) {
   throw new Error("The port must be an integer from 0 to 65535.");
 }
 
-execFileSync(process.execPath, ["scripts/build.mjs"], { stdio: "inherit" });
+if (!prebuilt) execFileSync(process.execPath, ["scripts/build.mjs"], { stdio: "inherit" });
 const { default: worker } = await import("../dist/server/index.js");
 const dataDirectory = process.env.CEREMONY_DATA_DIR || ".ceremony-data";
 if (!preview) await mkdir(dataDirectory, { recursive: true, mode: 0o700 });
