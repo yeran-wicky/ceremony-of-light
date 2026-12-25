@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+set -eu
+SOURCE="$0"
+while [ -L "$SOURCE" ]; do
+  DIR="$(CDPATH= cd -- "$(dirname -- "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  case "$SOURCE" in
+    /*) ;;
+    *) SOURCE="$DIR/$SOURCE" ;;
+  esac
+done
+APP_ROOT="$(CDPATH= cd -- "$(dirname -- "$SOURCE")/.." && pwd)"
+exec python3 "$APP_ROOT/linux/ceremony-launcher.py" "$@"

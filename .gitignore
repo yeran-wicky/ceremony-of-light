@@ -1,5 +1,8 @@
 dist/
+dist-linux/
 .sites-runtime/
 node_modules/
+__pycache__/
+*.pyc
 
 .ceremony-data/
